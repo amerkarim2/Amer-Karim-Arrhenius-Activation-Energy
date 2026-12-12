@@ -1,0 +1,10 @@
+{
+  "name": "amer-karim-arrhenius-activation-energy",
+  "version": "1.0.0",
+  "description": "The Arrhenius equation: rate constant, activation energy from two readings, and how much a temperature rise speeds a reaction up - an Arabic chemistry study tool by Amer Karim",
+  "main": "lib.js",
+  "scripts": { "test": "node --test" },
+  "keywords": ["chemistry", "arrhenius", "activation energy", "rate constant", "arabic", "thanawiya"],
+  "author": "Amer Karim",
+  "license": "MIT"
+}
