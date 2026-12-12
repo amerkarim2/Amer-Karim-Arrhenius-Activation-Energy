@@ -1,0 +1,229 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>عامر كريم · معادلة أرينيوس وطاقة التنشيط</title>
+<meta name="description" content="ثابت السرعة من معادلة أرينيوس، وطاقة التنشيط من قراءتين، ومقدار ما تزيده عشر درجات في سرعة التفاعل.">
+<meta name="author" content="Amer Karim">
+<style>
+  :root { --ink:#4b3d57; --dim:#8d7f99; --pink:#c2648f; --lilac:#9b7ad0; --line:rgba(196,160,205,.32); --glass:rgba(255,255,255,.62); }
+  * { box-sizing:border-box; }
+  body {
+    margin:0; color:var(--ink); line-height:1.75;
+    font-family:"Segoe UI", Tahoma, "Noto Naskh Arabic", system-ui, sans-serif;
+    background:
+      radial-gradient(760px 520px at 88% -8%, #fbe0ee 0%, rgba(251,224,238,0) 62%),
+      radial-gradient(680px 520px at 6% 12%, #e6dcfb 0%, rgba(230,220,251,0) 60%),
+      radial-gradient(900px 700px at 50% 108%, #e3f0fd 0%, rgba(227,240,253,0) 65%),
+      linear-gradient(180deg, #fffafd 0%, #f8f3fe 52%, #f4f8ff 100%);
+    background-attachment:fixed;
+  }
+  header { max-width:860px; margin:0 auto; padding:44px 20px 6px; text-align:center; }
+  h1 { margin:0 0 8px; font-size:26px; font-weight:600; }
+  h1 span { color:var(--pink); }
+  .sub { margin:0 auto; max-width:660px; color:var(--dim); font-size:14.5px; }
+  main { max-width:860px; margin:0 auto; padding:8px 20px 40px; }
+  .card {
+    background:var(--glass); border:1px solid rgba(255,255,255,.9); border-radius:22px;
+    padding:20px 22px; margin:18px 0; box-shadow:0 12px 34px rgba(150,116,176,.13);
+    backdrop-filter:blur(14px) saturate(1.15); -webkit-backdrop-filter:blur(14px) saturate(1.15);
+  }
+  .card h2 { margin:0 0 2px; font-size:18px; font-weight:600; }
+  .card p.hint { margin:0 0 14px; color:var(--dim); font-size:13.5px; }
+  input[type=number] {
+    font-family:inherit; font-size:15px; color:var(--ink); background:rgba(255,255,255,.8);
+    border:1px solid var(--line); border-radius:14px; padding:10px 13px; width:150px;
+  }
+  input[type=number]:focus { outline:2px solid rgba(194,100,143,.35); outline-offset:1px; }
+  .row { display:flex; flex-wrap:wrap; gap:10px 16px; align-items:center; }
+  .field { display:flex; align-items:center; gap:8px; }
+  .ltr { direction:ltr; unicode-bidi:isolate; font-family:"Cascadia Mono", Consolas, "Courier New", monospace; }
+  .out { display:grid; gap:10px; grid-template-columns:1fr; margin-top:14px; }
+  @media (min-width:640px) { .out { grid-template-columns:1fr 1fr; } }
+  .cell { background:rgba(255,255,255,.72); border:1px solid var(--line); border-radius:14px; padding:10px 14px; }
+  .cell .k { color:var(--dim); font-size:12.5px; }
+  .cell .v { font-size:17px; color:#5d4b6b; direction:ltr; text-align:left; font-family:"Cascadia Mono", Consolas, "Courier New", monospace; }
+  .cell .v b { color:var(--pink); font-weight:600; }
+  .msg { min-height:20px; font-size:13.5px; margin-top:10px; }
+  .msg.bad { color:#c2517a; }
+  .msg.good { color:#6f8f76; }
+  table { width:100%; border-collapse:collapse; margin-top:12px; font-size:13.5px; }
+  th, td { border-bottom:1px solid rgba(196,160,205,.22); padding:8px 6px; text-align:right; }
+  th { color:var(--dim); font-weight:600; font-size:12.5px; }
+  td.num { direction:ltr; text-align:left; font-family:"Cascadia Mono", Consolas, monospace; }
+  footer { max-width:860px; margin:0 auto; padding:0 20px 44px; color:var(--dim); font-size:12.5px; text-align:center; }
+  @media (max-width:520px) { h1 { font-size:21px; } .card { padding:16px; border-radius:18px; } input[type=number] { width:120px; } }
+</style>
+</head>
+<body>
+<header>
+  <h1>عامر كريم <span>· معادلة أرينيوس</span></h1>
+  <p class="sub">ثابت السرعة بيكبر مع الحرارة، والزيادة بتحصل أسرع لما طاقة التنشيط تبقى أعلى. الصفحة بتحسب ثابت السرعة، وتطلع طاقة التنشيط من قراءتين، وبتقيس مقدار ما بتزيده عشر درجات.</p>
+</header>
+
+<main>
+  <section class="card">
+    <h2>١. ثابت السرعة من معادلة أرينيوس</h2>
+    <p class="hint"><span class="ltr">k = A · e^(−Ea / RT)</span>، والحرارة لازم تكون بالكلفن.</p>
+    <div class="row">
+      <span class="field"><label for="A">معامل التردد A (s⁻¹)</label><input type="number" id="A" value="1e13" step="1"></span>
+      <span class="field"><label for="ea">طاقة التنشيط (kJ/mol)</label><input type="number" id="ea" value="50" min="0" step="1"></span>
+      <span class="field"><label for="temp">الحرارة (°C)</label><input type="number" id="temp" value="25" step="1"></span>
+    </div>
+    <div class="out">
+      <div class="cell"><div class="k">ثابت السرعة k</div><div class="v" id="kOut">-</div></div>
+      <div class="cell"><div class="k">الحرارة بالكلفن</div><div class="v" id="tOut">-</div></div>
+      <div class="cell"><div class="k">ln k</div><div class="v" id="lnOut">-</div></div>
+      <div class="cell"><div class="k">الأس −Ea/RT</div><div class="v" id="expOut">-</div></div>
+    </div>
+    <div class="msg" id="note"></div>
+  </section>
+
+  <section class="card">
+    <h2>٢. طاقة التنشيط من قراءتين</h2>
+    <p class="hint">قيس ثابت السرعة عند حرارتين، والفرق بينهم بيدي طاقة التنشيط ومعامل التردد.</p>
+    <div class="row">
+      <span class="field"><label for="k1">k₁</label><input type="number" id="k1" value="1e-4" step="1e-5"></span>
+      <span class="field"><label for="t1">الحرارة الأولى (°C)</label><input type="number" id="t1" value="25" step="1"></span>
+      <span class="field"><label for="k2">k₂</label><input type="number" id="k2" value="2.5e-4" step="1e-5"></span>
+      <span class="field"><label for="t2">الحرارة التانية (°C)</label><input type="number" id="t2" value="35" step="1"></span>
+    </div>
+    <div class="out">
+      <div class="cell"><div class="k">طاقة التنشيط</div><div class="v" id="eaOut">-</div></div>
+      <div class="cell"><div class="k">معامل التردد A</div><div class="v" id="aOut">-</div></div>
+    </div>
+    <div class="msg" id="note2"></div>
+  </section>
+
+  <section class="card">
+    <h2>٣. عشر درجات بتفرق كام؟</h2>
+    <p class="hint">نسبة <span class="ltr">k</span> عند الحرارة الأعلى للحرارة الأصلية، عند نفس طاقة التنشيط.</p>
+    <div class="row">
+      <span class="field"><label for="ea3">طاقة التنشيط (kJ/mol)</label><input type="number" id="ea3" value="50" min="0" step="1"></span>
+      <span class="field"><label for="temp3">الحرارة (°C)</label><input type="number" id="temp3" value="25" step="1"></span>
+      <span class="field"><label for="rise">مقدار الارتفاع (°C)</label><input type="number" id="rise" value="10" min="1" step="1"></span>
+    </div>
+    <div class="out">
+      <div class="cell"><div class="k">التفاعل يبقى أسرع بـ</div><div class="v" id="ratioOut">-</div></div>
+    </div>
+    <div class="msg" id="note3"></div>
+  </section>
+
+  <section class="card">
+    <h2>٤. نفس الارتفاع مع طاقات تنشيط مختلفة</h2>
+    <p class="hint">الحرارة اللي فوق، والارتفاع اللي فوق. كل ما طاقة التنشيط تكبر، الحرارة بتفرق أكتر.</p>
+    <table>
+      <thead><tr><th>طاقة التنشيط (kJ/mol)</th><th>النسبة بين ثابتي السرعة</th></tr></thead>
+      <tbody id="tableBody"></tbody>
+    </table>
+  </section>
+</main>
+
+<footer>
+  كل الأرقام من <span class="ltr">lib.js</span>، نفس الملف اللي الاختبارات بتشتغل عليه · مشروع من <b>عامر كريم</b> · <span class="ltr">MIT</span>
+</footer>
+
+<script src="lib.js?v=20261212"></script>
+<script>
+(function () {
+  var A = document.getElementById('A');
+  var ea = document.getElementById('ea');
+  var temp = document.getElementById('temp');
+  var kOut = document.getElementById('kOut');
+  var tOut = document.getElementById('tOut');
+  var lnOut = document.getElementById('lnOut');
+  var expOut = document.getElementById('expOut');
+  var note = document.getElementById('note');
+  var k1 = document.getElementById('k1');
+  var t1 = document.getElementById('t1');
+  var k2 = document.getElementById('k2');
+  var t2 = document.getElementById('t2');
+  var eaOut = document.getElementById('eaOut');
+  var aOut = document.getElementById('aOut');
+  var note2 = document.getElementById('note2');
+  var ea3 = document.getElementById('ea3');
+  var temp3 = document.getElementById('temp3');
+  var rise = document.getElementById('rise');
+  var ratioOut = document.getElementById('ratioOut');
+  var note3 = document.getElementById('note3');
+  var tableBody = document.getElementById('tableBody');
+
+  function fmt(value) {
+    if (value === 0) return '0';
+    if (Math.abs(value) >= 1e5 || Math.abs(value) < 1e-3) return value.toExponential(4);
+    return String(Number(value.toPrecision(6)));
+  }
+
+  function showK() {
+    try {
+      var r = Arrhenius.rateConstant({ A: Number(A.value), eaKj: Number(ea.value), tempC: Number(temp.value) });
+      kOut.innerHTML = '<b>' + fmt(r.k) + '</b>';
+      tOut.textContent = r.tempK.toFixed(2);
+      lnOut.textContent = r.lnK.toFixed(4);
+      expOut.textContent = r.exponent.toFixed(4);
+      note.textContent = 'الحرارة ' + r.tempK.toFixed(2) + ' كلفن، والأس اللي في الأُس بيساوي ' + r.exponent.toFixed(3) + '.';
+      note.className = 'msg good';
+    } catch (err) {
+      kOut.textContent = tOut.textContent = lnOut.textContent = expOut.textContent = '-';
+      note.textContent = err.message;
+      note.className = 'msg bad';
+    }
+  }
+
+  function showEa() {
+    try {
+      var r = Arrhenius.fromTwoPoints({ k1: Number(k1.value), t1C: Number(t1.value), k2: Number(k2.value), t2C: Number(t2.value) });
+      eaOut.innerHTML = '<b>' + r.eaKj.toFixed(2) + '</b> kJ/mol';
+      aOut.innerHTML = '<b>' + fmt(r.A) + '</b>';
+      note2.textContent = 'القراءتين بينهم ' + r.eaKj.toFixed(1) + ' كيلوجول لكل مول.';
+      note2.className = 'msg good';
+    } catch (err) {
+      eaOut.textContent = aOut.textContent = '-';
+      note2.textContent = err.message;
+      note2.className = 'msg bad';
+    }
+  }
+
+  function showRatio() {
+    try {
+      var r = Arrhenius.temperatureRatio(Number(ea3.value), Number(temp3.value), Number(rise.value));
+      ratioOut.innerHTML = '<b>' + r.toFixed(2) + '</b> ×';
+      note3.textContent = 'بنفس طاقة التنشيط، ارتفاع ' + Number(rise.value) + ' درجة بيخلي التفاعل أسرع ' + r.toFixed(2) + ' مرة.';
+      note3.className = 'msg good';
+      fillTable();
+    } catch (err) {
+      ratioOut.textContent = '-';
+      note3.textContent = err.message;
+      note3.className = 'msg bad';
+    }
+  }
+
+  function fillTable() {
+    tableBody.textContent = '';
+    var rows;
+    try {
+      rows = Arrhenius.ratioTable(Number(temp3.value), Number(rise.value));
+    } catch (err) {
+      return;
+    }
+    rows.forEach(function (row) {
+      var tr = document.createElement('tr');
+      var a = document.createElement('td'); a.className = 'num'; a.textContent = String(row.eaKj);
+      var b = document.createElement('td'); b.className = 'num'; b.textContent = row.ratio.toFixed(3);
+      tr.appendChild(a); tr.appendChild(b);
+      tableBody.appendChild(tr);
+    });
+  }
+
+  [A, ea, temp].forEach(function (el) { el.addEventListener('input', showK); });
+  [k1, t1, k2, t2].forEach(function (el) { el.addEventListener('input', showEa); });
+  [ea3, temp3, rise].forEach(function (el) { el.addEventListener('input', showRatio); });
+
+  showK();
+  showEa();
+  showRatio();
+})();
+</script>
+</body>
+</html>
